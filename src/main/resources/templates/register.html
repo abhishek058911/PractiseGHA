@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<main class="card" role="main">
+
+    <div class="brand">
+        <div class="brand-logo" aria-hidden="true">+</div>
+        <div>
+            <h1>Create your account</h1>
+            <p>It only takes a minute</p>
+        </div>
+    </div>
+
+    <!-- Summary of server-side errors -->
+    <div class="alert alert-error" role="alert" th:if="${#fields.hasErrors('registrationForm.*')}">
+        <span aria-hidden="true">&#9888;</span>
+        <span>Please fix the highlighted fields and try again.</span>
+    </div>
+
+    <form id="registerForm" th:action="@{/register}" th:object="${registrationForm}" method="post" novalidate>
+
+        <div class="field">
+            <label for="fullName">Full name</label>
+            <div class="input-wrap">
+                <input type="text" id="fullName" th:field="*{fullName}"
+                       th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'"
+                       placeholder="e.g. Priya Sharma" autocomplete="name" autofocus
+                       required minlength="2" maxlength="80">
+            </div>
+            <div class="field-error server" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}">Full name error</div>
+            <div class="field-error" id="fullNameError" th:unless="${#fields.hasErrors('fullName')}">Full name is required (2–80 characters).</div>
+        </div>
+
+        <div class="field">
+            <label for="username">Username</label>
+            <div class="input-wrap">
+                <input type="text" id="username" th:field="*{username}"
+                       th:classappend="${#fields.hasErrors('username')} ? 'is-invalid'"
+                       placeholder="Choose a username" autocomplete="username"
+                       required minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]+">
+            </div>
+            <div class="field-error server" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Username error</div>
+            <div class="field-error" id="usernameError" th:unless="${#fields.hasErrors('username')}">Username must be 3–50 characters: letters, numbers, dots, underscores or hyphens.</div>
+        </div>
+
+        <div class="field">
+            <label for="email">Email</label>
+            <div class="input-wrap">
+                <input type="email" id="email" th:field="*{email}"
+                       th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"
+                       placeholder="you@example.com" autocomplete="email"
+                       required maxlength="120">
+            </div>
+            <div class="field-error server" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email error</div>
+            <div class="field-error" id="emailError" th:unless="${#fields.hasErrors('email')}">Please enter a valid email address.</div>
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+                <input type="password" id="password" th:field="*{password}"
+                       th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'"
+                       placeholder="At least 6 characters" autocomplete="new-password"
+                       required minlength="6" maxlength="100">
+                <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">Show</button>
+            </div>
+            <div class="field-error server" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Password error</div>
+            <div class="field-error" id="passwordError" th:unless="${#fields.hasErrors('password')}">Password must be at least 6 characters.</div>
+        </div>
+
+        <div class="field">
+            <label for="confirmPassword">Confirm password</label>
+            <div class="input-wrap">
+                <input type="password" id="confirmPassword" th:field="*{confirmPassword}"
+                       th:classappend="${#fields.hasErrors('confirmPassword')} ? 'is-invalid'"
+                       placeholder="Re-enter your password" autocomplete="new-password"
+                       required minlength="6" maxlength="100">
+            </div>
+            <div class="field-error server" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}">Confirm password error</div>
+            <div class="field-error" id="confirmPasswordError" th:unless="${#fields.hasErrors('confirmPassword')}">Passwords do not match.</div>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">Create account</button>
+    </form>
+
+    <p class="alt-link">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+
+</main>
+
+<script>
+    (function () {
+        const form = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const toggle = document.getElementById('togglePassword');
+        const password = document.getElementById('password');
+        const confirm = document.getElementById('confirmPassword');
+
+        // Each rule: [input id, error id, validator]
+        const rules = [
+            ['fullName', 'fullNameError', v => v.trim().length >= 2 && v.trim().length <= 80],
+            ['username', 'usernameError', v => /^[A-Za-z0-9._-]{3,50}$/.test(v.trim())],
+            ['email', 'emailError', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())],
+            ['password', 'passwordError', v => v.length >= 6 && v.length <= 100],
+            ['confirmPassword', 'confirmPasswordError', v => v.length > 0 && v === password.value]
+        ];
+
+        function check(inputId, errorId, test) {
+            const input = document.getElementById(inputId);
+            const error = document.getElementById(errorId);
+            const ok = test(input.value);
+            input.classList.toggle('is-invalid', !ok);
+            if (error) error.classList.toggle('show', !ok);
+            return ok;
+        }
+
+        rules.forEach(([inputId, errorId, test]) => {
+            const input = document.getElementById(inputId);
+            input.addEventListener('blur', () => check(inputId, errorId, test));
+            input.addEventListener('input', () => {
+                if (input.classList.contains('is-invalid')) check(inputId, errorId, test);
+            });
+        });
+
+        // Re-check the confirmation whenever the main password changes
+        password.addEventListener('input', () => {
+            if (confirm.value) check('confirmPassword', 'confirmPasswordError', rules[4][2]);
+        });
+
+        form.addEventListener('submit', function (e) {
+            let firstBad = null;
+            rules.forEach(([inputId, errorId, test]) => {
+                if (!check(inputId, errorId, test) && !firstBad) firstBad = document.getElementById(inputId);
+            });
+            if (firstBad) {
+                e.preventDefault();
+                firstBad.focus();
+                return;
+            }
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating account…';
+        });
+
+        toggle.addEventListener('click', function () {
+            const isHidden = password.type === 'password';
+            password.type = isHidden ? 'text' : 'password';
+            confirm.type = isHidden ? 'text' : 'password';
+            toggle.textContent = isHidden ? 'Hide' : 'Show';
+            toggle.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+    })();
+</script>
+
+</body>
+</html>

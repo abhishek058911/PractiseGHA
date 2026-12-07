@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAHA Sign in</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<main class="card" role="main">
+
+    <div class="brand">
+        <div class="brand-logo" aria-hidden="true">L</div>
+        <div>
+            <h1>Welcome back</h1>
+            <p>MAHA Sign in to continue to your account</p>
+        </div>
+    </div>
+
+    <!-- Server-side messages -->
+    <div class="alert alert-error" role="alert" th:if="${errorMessage}">
+        <span aria-hidden="true">&#9888;</span>
+        <span th:text="${errorMessage}">Invalid username or password.</span>
+    </div>
+
+    <div class="alert alert-success" role="status" th:if="${logoutMessage}">
+        <span aria-hidden="true">&#10003;</span>
+        <span th:text="${logoutMessage}">You have been logged out.</span>
+    </div>
+
+    <form id="loginForm" th:action="@{/login}" th:object="${loginForm}" method="post" novalidate>
+
+        <div class="field">
+            <label for="username">Username</label>
+            <div class="input-wrap">
+                <input type="text"
+                       id="username"
+                       name="username"
+                       th:field="*{username}"
+                       placeholder="Enter your username"
+                       autocomplete="username"
+                       autofocus
+                       required
+                       minlength="3"
+                       maxlength="50">
+            </div>
+            <div class="field-error" id="usernameError">Username is required (3–50 characters).</div>
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required
+                       minlength="6"
+                       maxlength="100">
+                <button type="button" class="toggle-password" id="togglePassword"
+                        aria-label="Show password">Show</button>
+            </div>
+            <div class="field-error" id="passwordError">Password is required (minimum 6 characters).</div>
+        </div>
+
+        <div class="row">
+            <label>
+                <input type="checkbox" name="remember-me" id="remember-me"> Remember me
+            </label>
+            <a href="#" onclick="return false;">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">Login</button>
+    </form>
+
+    <p class="alt-link">Don't have an account? <a th:href="@{/register}">Create one</a></p>
+
+    <div class="hint">
+        Demo accounts: <code>admin</code> / <code>admin123</code>
+        &nbsp;or&nbsp; <code>user</code> / <code>password</code>
+    </div>
+
+</main>
+
+<script>
+    (function () {
+        const form = document.getElementById('loginForm');
+        const username = document.getElementById('username');
+        const password = document.getElementById('password');
+        const usernameError = document.getElementById('usernameError');
+        const passwordError = document.getElementById('passwordError');
+        const toggle = document.getElementById('togglePassword');
+        const submitBtn = document.getElementById('submitBtn');
+
+        function validateUsername() {
+            const v = username.value.trim();
+            const ok = v.length >= 3 && v.length <= 50;
+            username.classList.toggle('is-invalid', !ok);
+            usernameError.classList.toggle('show', !ok);
+            return ok;
+        }
+
+        function validatePassword() {
+            const v = password.value;
+            const ok = v.length >= 6 && v.length <= 100;
+            password.classList.toggle('is-invalid', !ok);
+            passwordError.classList.toggle('show', !ok);
+            return ok;
+        }
+
+        // Validate as the user leaves each field, and clear the error while typing
+        username.addEventListener('blur', validateUsername);
+        password.addEventListener('blur', validatePassword);
+        username.addEventListener('input', function () {
+            if (username.classList.contains('is-invalid')) validateUsername();
+        });
+        password.addEventListener('input', function () {
+            if (password.classList.contains('is-invalid')) validatePassword();
+        });
+
+        form.addEventListener('submit', function (e) {
+            const u = validateUsername();
+            const p = validatePassword();
+            if (!u || !p) {
+                e.preventDefault();
+                (!u ? username : password).focus();
+                return;
+            }
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Signing in…';
+        });
+
+        toggle.addEventListener('click', function () {
+            const isHidden = password.type === 'password';
+            password.type = isHidden ? 'text' : 'password';
+            toggle.textContent = isHidden ? 'Hide' : 'Show';
+            toggle.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+    })();
+</script>
+
+</body>
+</html>

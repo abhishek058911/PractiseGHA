@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpringProject Analysis Report</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #111827; --muted: #6b7280; --border: #e5e7eb;
+    --primary: #2563eb; --green: #16a34a; --amber: #d97706; --red: #dc2626; --purple: #7c3aed;
+    --radius: 12px; --shadow: 0 6px 24px rgba(17,24,39,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1220; --card: #111a2e; --text: #e5e7eb; --muted: #9ca3af; --border: #1f2a44;
+      --shadow: 0 6px 24px rgba(0,0,0,.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1220; --card: #111a2e; --text: #e5e7eb; --muted: #9ca3af; --border: #1f2a44;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.5; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  header h1 { margin: 0; font-size: 28px; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .grade { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border);
+           border-radius: var(--radius); padding: 12px 18px; box-shadow: var(--shadow); }
+  .grade .letter { font-size: 40px; font-weight: 800; line-height: 1; color: var(--amber); }
+  .grade .label { font-size: 13px; color: var(--muted); }
+  .grade .score { font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .tile { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .tile .v { font-size: 24px; font-weight: 700; }
+  .tile .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow); }
+  section h2 { margin: 0 0 12px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: none; }
+  code { background: rgba(127,127,127,.15); padding: 1px 6px; border-radius: 4px; font-size: 12.5px; }
+  .bar { height: 10px; background: rgba(127,127,127,.18); border-radius: 6px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--primary); }
+  .lang-row { display: grid; grid-template-columns: 120px 1fr 90px; gap: 10px; align-items: center; font-size: 14px; margin: 6px 0; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .ok   { background: rgba(22,163,74,.15); color: var(--green); }
+  .warn { background: rgba(217,119,6,.15); color: var(--amber); }
+  .bad  { background: rgba(220,38,38,.15); color: var(--red); }
+  .info { background: rgba(37,99,235,.15); color: var(--primary); }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .finding { border-left: 4px solid var(--border); padding: 8px 12px; margin: 8px 0; background: rgba(127,127,127,.05); border-radius: 0 8px 8px 0; }
+  .finding.high { border-color: var(--red); } .finding.medium { border-color: var(--amber); } .finding.low { border-color: var(--primary); }
+  .finding b { display: block; margin-bottom: 2px; }
+  .finding small { color: var(--muted); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 28px; }
+  @media (max-width: 600px) { .lang-row { grid-template-columns: 90px 1fr 70px; } header h1 { font-size: 22px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>SpringProject</h1>
+      <p>Complete project analysis · Maven / Java · generated 11 Nov 2026</p>
+    </div>
+    <div class="grade">
+      <div class="letter">C</div>
+      <div>
+        <div class="score">68 / 100</div>
+        <div class="label">Overall health</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="tile"><div class="v">13</div><div class="k">Source files</div></div>
+    <div class="tile"><div class="v">888</div><div class="k">Lines</div></div>
+    <div class="tile"><div class="v">6.5%</div><div class="k">Test code share</div></div>
+    <div class="tile"><div class="v">8</div><div class="k">Dependencies</div></div>
+    <div class="tile"><div class="v">0</div><div class="k">TODO / FIXME</div></div>
+    <div class="tile"><div class="v">n/a</div><div class="k">Commits</div></div>
+  </div>
+
+  <section>
+    <h2>📋 Executive summary</h2>
+    <p>SpringProject is a small Spring Boot 3.3.5 web application (Java 17, Maven) that provides a Thymeleaf login page protected by Spring Security, with two demo accounts held in memory and a protected dashboard page. The code is clean and well organised for its size: 7 Java files totalling 303 lines, no file over 234 lines, zero TODO comments, and a README that explains how to run and test it. The build compiles and all 4 MockMvc tests pass. Its biggest strength is a correct, idiomatic Spring Security setup (BCrypt hashing, CSRF on, custom failure handler that keeps the username). Its biggest risk is that the demo credentials live in plain text in <code>application.properties</code> and the project is not under version control, so there is no history and no safety net for changes.</p>
+  </section>
+
+  <section>
+    <h2>🧱 Architecture &amp; structure</h2>
+    <ul>
+      <li><b>Entry point:</b> <code>LoginAppApplication.java</code> boots the app on port 8080.</li>
+      <li><b>Security layer:</b> <code>config/SecurityConfig.java</code> defines the filter chain (public <code>/login</code> and static assets, everything else authenticated), form login with a custom <code>LoginFailureHandler</code>, and an in-memory <code>UserDetailsService</code> fed by <code>AppUsersProperties</code>.</li>
+      <li><b>Web layer:</b> <code>controller/AuthController.java</code> serves <code>/</code>, <code>/login</code> and <code>/dashboard</code>; the login POST is handled entirely by Spring Security, not the controller.</li>
+      <li><b>View layer:</b> two Thymeleaf templates (<code>login.html</code>, <code>dashboard.html</code>) share one stylesheet <code>static/css/style.css</code>. Client-side validation and the show/hide password toggle are inline JavaScript in <code>login.html</code>.</li>
+      <li><b>Request flow:</b> GET /login → controller renders form → POST /login → Spring Security authenticates → success redirects to /dashboard, failure redirects to /login?error=…&amp;username=…</li>
+      <li>There is no service or persistence layer; users are static, which is appropriate for a demo but is the first thing to replace for real use.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>📊 Scorecard</h2>
+    <table>
+      <thead><tr><th>Area</th><th>Rating</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Structure</td><td><span class="badge ok">PASS</span></td><td>Clear config / controller / dto packages; largest Java file is 67 lines (<code>SecurityConfig.java</code>).</td></tr>
+        <tr><td>Code quality</td><td><span class="badge ok">PASS</span></td><td>0 TODO/FIXME comments, 0 files over 400 lines, consistent naming and Javadoc on every class.</td></tr>
+        <tr><td>Tests</td><td><span class="badge warn">WATCH</span></td><td>4 tests pass, but test code is only 6.5% of lines (58 of 888) and logout, locked/disabled accounts and field validation are untested.</td></tr>
+        <tr><td>Dependencies</td><td><span class="badge warn">WATCH</span></td><td>8 dependencies, all used and version-managed, but the Spring Boot 3.3.x line left open-source support in mid-2025.</td></tr>
+        <tr><td>Security</td><td><span class="badge warn">WATCH</span></td><td>BCrypt, CSRF and server-side auth are correct, but 2 passwords are committed in plain text at <code>application.properties:13,17</code>.</td></tr>
+        <tr><td>Configuration</td><td><span class="badge warn">WATCH</span></td><td>Single properties file, no profiles; <code>spring.thymeleaf.cache=false</code> and devtools are development settings with no production override.</td></tr>
+        <tr><td>Documentation</td><td><span class="badge ok">PASS</span></td><td>64-line README covers run command, demo accounts, routes, validation behaviour and layout.</td></tr>
+        <tr><td>Maintainability</td><td><span class="badge warn">WATCH</span></td><td>Build and tests run cleanly, but the folder is not a git repository, so there is no history or rollback.</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:13px;margin:10px 0 0">Score: 3 × PASS (12.5) + 5 × WATCH (6) = 67.5 → 68 / 100 → grade C. A ≥ 85, B ≥ 70, C ≥ 55, D ≥ 40.</p>
+  </section>
+
+  <section>
+    <h2>🔤 Languages</h2>
+    <div class="lang-row"><span>Java</span><div class="bar"><span style="width:34.1%"></span></div><span>303 (34.1%)</span></div>
+    <div class="lang-row"><span>CSS</span><div class="bar"><span style="width:26.4%"></span></div><span>234 (26.4%)</span></div>
+    <div class="lang-row"><span>HTML</span><div class="bar"><span style="width:20.5%"></span></div><span>182 (20.5%)</span></div>
+    <div class="lang-row"><span>XML</span><div class="bar"><span style="width:9.5%"></span></div><span>84 (9.5%)</span></div>
+    <div class="lang-row"><span>Markdown</span><div class="bar"><span style="width:7.2%"></span></div><span>64 (7.2%)</span></div>
+    <div class="lang-row"><span>Properties</span><div class="bar"><span style="width:2.4%"></span></div><span>21 (2.4%)</span></div>
+  </section>
+
+  <section>
+    <h2>📦 Dependencies</h2>
+    <table>
+      <thead><tr><th>Dependency</th><th>Version</th><th>Scope</th></tr></thead>
+      <tbody>
+        <tr><td>spring-boot-starter-parent <span class="badge warn">3.3.x past OSS support</span></td><td>3.3.5</td><td>parent</td></tr>
+        <tr><td>spring-boot-starter-web</td><td>managed</td><td>compile</td></tr>
+        <tr><td>spring-boot-starter-thymeleaf</td><td>managed</td><td>compile</td></tr>
+        <tr><td>spring-boot-starter-security</td><td>managed</td><td>compile</td></tr>
+        <tr><td>thymeleaf-extras-springsecurity6</td><td>managed</td><td>compile</td></tr>
+        <tr><td>spring-boot-starter-validation</td><td>managed</td><td>compile</td></tr>
+        <tr><td>spring-boot-devtools <span class="badge info">dev only</span></td><td>managed</td><td>runtime, optional</td></tr>
+        <tr><td>spring-boot-starter-test</td><td>managed</td><td>test</td></tr>
+        <tr><td>spring-security-test</td><td>managed</td><td>test</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>⚠️ Findings &amp; risks</h2>
+    <div class="finding high">
+      <b>Demo passwords committed in plain text</b>
+      <code>app.users[0].password=admin123</code> and <code>app.users[1].password=password</code> are literal values. They are hashed at startup, but anyone who can read the file can log in, and they will travel with every copy of the project.
+      <small>src/main/resources/application.properties:13, 17</small>
+    </div>
+    <div class="finding medium">
+      <b>Spring Boot 3.3.5 is on an unsupported line</b>
+      Spring Boot 3.3.x stopped receiving open-source fixes in mid-2025. Security patches for Spring Security and Tomcat now land only in newer lines.
+      <small>pom.xml:10</small>
+    </div>
+    <div class="finding medium">
+      <b>Not under version control</b>
+      No <code>.git</code> folder. Every edit is irreversible and there is no record of what changed or why. A <code>.gitignore</code> already exists, so initialising is a one-minute job.
+      <small>project root</small>
+    </div>
+    <div class="finding medium">
+      <b>"Remember me" checkbox does nothing</b>
+      The login form sends a <code>remember-me</code> parameter, but <code>SecurityConfig</code> never calls <code>.rememberMe()</code>, so the box is cosmetic and misleads users.
+      <small>src/main/resources/templates/login.html:71 · src/main/java/com/example/loginapp/config/SecurityConfig.java:45</small>
+    </div>
+    <div class="finding low">
+      <b>Development settings have no production override</b>
+      <code>spring.thymeleaf.cache=false</code> disables template caching and devtools is on the runtime classpath. Fine locally, slower and noisier in production. A <code>prod</code> profile would separate the two.
+      <small>src/main/resources/application.properties:7</small>
+    </div>
+    <div class="finding low">
+      <b>"Forgot password?" link is a dead end</b>
+      The link has <code>onclick="return false"</code> and no route behind it. Either implement a reset flow or remove the link.
+      <small>src/main/resources/templates/login.html:73</small>
+    </div>
+    <div class="finding low">
+      <b>LoginForm validation annotations are never enforced server-side</b>
+      <code>dto/LoginForm.java</code> carries <code>@NotBlank</code> and <code>@Size</code>, but the POST is handled by Spring Security, so no <code>@Valid</code> binding ever runs. Validation currently relies on the browser; an empty POST from curl reaches the authentication manager directly (which safely rejects it, but without the friendly message).
+      <small>src/main/java/com/example/loginapp/dto/LoginForm.java:12-18</small>
+    </div>
+  </section>
+
+  <section>
+    <h2>🧪 Tests &amp; quality</h2>
+    <p><span class="badge ok">mvn test: 4 run, 0 failures</span> (run 11 Nov 2026, 3.2 s)</p>
+    <p><b>Covered</b> in <code>LoginFlowTests.java</code>: login page is public, dashboard redirects when logged out, valid credentials reach the dashboard, invalid credentials redirect with the error flag and keep the username.</p>
+    <p><b>Not covered:</b> logout flow and the "logged out" banner, locked and disabled account messages in <code>LoginFailureHandler</code>, the home route <code>/</code> redirect for both states, the second demo user, and any browser-side behaviour (field validation, password toggle). The test share of 6.5% is low even for a demo; 15% or more would mean the risky paths are exercised.</p>
+  </section>
+
+  <section>
+    <h2>🗂️ Largest files</h2>
+    <table>
+      <thead><tr><th>File</th><th>Lines</th></tr></thead>
+      <tbody>
+        <tr><td>src/main/resources/static/css/style.css</td><td>234</td></tr>
+        <tr><td>src/main/resources/templates/login.html</td><td>143</td></tr>
+        <tr><td>pom.xml</td><td>84</td></tr>
+        <tr><td>src/main/java/com/example/loginapp/config/SecurityConfig.java</td><td>67</td></tr>
+        <tr><td>README.md</td><td>64</td></tr>
+        <tr><td>src/main/java/com/example/loginapp/controller/AuthController.java</td><td>58</td></tr>
+        <tr><td>src/test/java/com/example/loginapp/LoginFlowTests.java</td><td>58</td></tr>
+        <tr><td>src/main/java/com/example/loginapp/config/LoginFailureHandler.java</td><td>43</td></tr>
+        <tr><td>src/main/java/com/example/loginapp/config/AppUsersProperties.java</td><td>40</td></tr>
+        <tr><td>src/main/resources/templates/dashboard.html</td><td>39</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🌿 Git activity</h2>
+    <p><span class="badge bad">Not a git repository</span></p>
+    <p>Run <code>git init</code> and make a first commit; a <code>.gitignore</code> that excludes <code>target/</code> and IDE files is already present.</p>
+  </section>
+
+  <section>
+    <h2>✅ Recommendations</h2>
+    <ol>
+      <li><b>Move the demo credentials out of the properties file.</b> Read them from environment variables (<code>${APP_ADMIN_PASSWORD}</code>) or a local, git-ignored <code>application-local.properties</code>, and keep only placeholders in the committed file.</li>
+      <li><b>Initialise git and commit the current state</b> so every later change is reversible: <code>git init</code>, <code>git add -A</code>, <code>git commit -m "Initial Spring Boot login app"</code>.</li>
+      <li><b>Upgrade the Spring Boot parent</b> to the current supported line and re-run the tests; this project uses no deprecated APIs, so the upgrade should be a version-number change.</li>
+      <li><b>Either wire up or remove "Remember me"</b>: add <code>.rememberMe(r -> r.key("…").tokenValiditySeconds(…))</code> to the filter chain, or delete the checkbox.</li>
+      <li><b>Add tests for the untested paths</b>: logout, locked/disabled messages, and the home redirect. Four short MockMvc methods would roughly double coverage.</li>
+      <li><b>Add a <code>prod</code> profile</b> that enables template caching and excludes devtools, and document how to activate it in the README.</li>
+      <li><b>Replace the in-memory users with a real store</b> when you are ready: a JPA <code>User</code> entity plus a <code>UserDetailsService</code> implementation is the only bean that changes.</li>
+      <li><b>Resolve the dead "Forgot password?" link</b> by removing it until a reset flow exists.</li>
+    </ol>
+  </section>
+
+  <footer>Generated by the analyze-project skill · 11 Nov 2026 · metrics are computed from the files on disk at generation time</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<main class="card" role="main">
+
+    <div class="brand">
+        <div class="brand-logo" aria-hidden="true">&#10003;</div>
+        <div>
+            <h1>Login successful</h1>
+            <p>You are signed in as <strong th:text="${username}">user</strong></p>
+        </div>
+    </div>
+
+    <div class="alert alert-success" role="status">
+        <span aria-hidden="true">&#128274;</span>
+        <span>
+            Roles:
+            <span sec:authentication="principal.authorities">[ROLE_USER]</span>
+        </span>
+    </div>
+
+    <div class="dash-actions">
+        <form th:action="@{/logout}" method="post" style="width:100%">
+            <button type="submit" class="btn btn-secondary">Log out</button>
+        </form>
+    </div>
+
+</main>
+
+</body>
+</html>
